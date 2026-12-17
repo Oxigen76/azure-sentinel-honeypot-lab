@@ -1,0 +1,35 @@
+// Based on the query in Josh Madakor's Sentinel lab: https://github.com/joshmadakor1/Sentinel-Lab
+// One row per source address and location. Used for the workbook map.
+Failed_RDP_with_Geo_CL
+// Extracting fields from RawData using regular expressions
+| extend
+    // Extract the 'username' field from RawData
+    username = extract("username:([^,]+)", 1, RawData),
+
+    // Extract the 'timestamp' field from RawData
+    timestamp = extract("timestamp:([^,]+)", 1, RawData),
+
+    // Extract the 'latitude' field from RawData
+    latitude = extract("latitude:([^,]+)", 1, RawData),
+
+    // Extract the 'longitude' field from RawData
+    longitude = extract("longitude:([^,]+)", 1, RawData),
+
+    // Extract the 'sourcehost' field from RawData
+    sourcehost = extract("sourcehost:([^,]+)", 1, RawData),
+
+    // Extract the 'label' field from RawData
+    label = extract("label:([^,]+)", 1, RawData),
+
+    // Extract the 'destination' field from RawData
+    destination = extract("destinationhost:([^,]+)", 1, RawData),
+
+    // Extract the 'country' field from RawData
+    country = extract("country:([^,]+)", 1, RawData)
+
+// Filtering rows based on conditions
+| where destination != "samplehost"
+| where sourcehost != ""
+
+// Summarizing data based on selected fields
+| summarize event_count = count() by latitude, longitude, sourcehost, label, destination, country

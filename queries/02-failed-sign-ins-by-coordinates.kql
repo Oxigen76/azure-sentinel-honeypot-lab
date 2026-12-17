@@ -1,0 +1,21 @@
+// Based on the query in Josh Madakor's Sentinel lab: https://github.com/joshmadakor1/Sentinel-Lab
+// Variant from my notes: one row per pair of coordinates, with a sample value for the other fields.
+Failed_RDP_with_Geo_CL
+| extend
+    username = extract("username:([^,]+)", 1, RawData),
+    timestamp = extract("timestamp:([^,]+)", 1, RawData),
+    latitude = extract("latitude:([^,]+)", 1, RawData),
+    longitude = extract("longitude:([^,]+)", 1, RawData),
+    sourcehost = extract("sourcehost:([^,]+)", 1, RawData),
+    label = extract("label:([^,]+)", 1, RawData),
+    destination = extract("destinationhost:([^,]+)", 1, RawData),
+    country = extract("country:([^,]+)", 1, RawData)
+| where destination != "samplehost"
+| where sourcehost != ""
+| summarize
+    event_count = count(),
+    any_sourcehost = any(sourcehost),
+    any_label = any(label),
+    any_destination = any(destination),
+    any_country = any(country)
+    by latitude, longitude

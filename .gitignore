@@ -1,0 +1,9 @@
+.DS_Store
+.env
+*.pem
+*.key
+*.pfx
+*.rdp
+*.rtf
+*.log
+*.zip
